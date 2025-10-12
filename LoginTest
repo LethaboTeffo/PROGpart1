@@ -1,0 +1,104 @@
+package com.mycompany.progpoe1;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+
+public class LoginTest {
+    
+ private Login validLogin;
+    private Login invalidUserLogin;
+    private Login invalidPassLogin;
+    private Login invalidPhoneLogin;
+
+    @BeforeEach
+    public void setUp() {
+        validLogin = new Login("kyl_1", "Ch&&sec@ke99!", "+27838968976", "Kyle", "Smith");
+        invalidUserLogin = new Login("kyle!!!!!!!", "Ch&&sec@ke99!", "+27838968976", "Kyle", "Smith");
+        invalidPassLogin = new Login("kyl_1", "password", "+27838968976", "Kyle", "Smith");
+        invalidPhoneLogin = new Login("kyl_1", "Ch&&sec@ke99!", "08966553", "Kyle", "Smith");
+    }
+
+    // --- assertEquals tests for messages ---
+    @Test
+    public void testValidRegistrationMessages() {
+        String expected = "Username successfully captured.\n" +
+                          "Password successfully captured.\n" +
+                          "Cell phone number successfully added.\n" +
+                          "User successfully registered.";
+        assertEquals(expected, validLogin.registerUser());
+    }
+
+    @Test
+    public void testInvalidUsernameMessage() {
+        String expected = "Username is not correctly formatted, please ensure that your username contains an underscore and is no more than five characters in length.";
+        assertEquals(expected, invalidUserLogin.registerUser());
+    }
+
+    @Test
+    public void testInvalidPasswordMessage() {
+        String expected = "Password is not correctly formatted; please ensure that the password contains at least eight characters, a capital letter, a number, and a special character.";
+        assertEquals(expected, invalidPassLogin.registerUser());
+    }
+
+    @Test
+    public void testInvalidCellPhoneMessage() {
+        String expected = "Cell phone number incorrectly formatted or does not contain international code.";
+        assertEquals(expected, invalidPhoneLogin.registerUser());
+    }
+
+    // --- assertTrue / assertFalse tests ---
+    @Test
+    public void testCheckUserNameTrue() {
+        assertTrue(validLogin.checkUserName());
+    }
+
+    @Test
+    public void testCheckUserNameFalse() {
+        assertFalse(invalidUserLogin.checkUserName());
+    }
+
+    @Test
+    public void testCheckPasswordComplexityTrue() {
+        assertTrue(validLogin.checkPasswordComplexity("Ch&&sec@ke99!"));
+    }
+
+    @Test
+    public void testCheckPasswordComplexityFalse() {
+        assertFalse(validLogin.checkPasswordComplexity("password"));
+    }
+
+    @Test
+    public void testCheckCellPhoneTrue() {
+        assertTrue(validLogin.checkCellPhoneNumber());
+    }
+
+    @Test
+    public void testCheckCellPhoneFalse() {
+        assertFalse(invalidPhoneLogin.checkCellPhoneNumber());
+    }
+
+    // --- login tests ---
+    @Test
+    public void testLoginSuccess() {
+        assertTrue(validLogin.loginUser("kyl_1", "Ch&&sec@ke99!"));
+    }
+
+    @Test
+    public void testLoginFailure() {
+        assertFalse(validLogin.loginUser("wrong", "password"));
+    }
+
+    @Test
+    public void testReturnLoginStatusSuccess() {
+        String expected = "Welcome Kyle ,Smith it is great to see you again.";
+        assertEquals(expected, validLogin.returnLoginStatus("kyl_1", "Ch&&sec@ke99!"));
+    }
+
+    @Test
+    public void testReturnLoginStatusFailure() {
+        String expected = "Username or password incorrect, please try again.";
+        assertEquals(expected, validLogin.returnLoginStatus("wrong", "pass"));
+    }
+}
