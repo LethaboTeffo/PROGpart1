@@ -1,0 +1,42 @@
+package com.mycompany.progpoe1;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class MessageTest {
+
+    @Test
+    public void testCheckRecipientCell_Success() {
+        Message msg = new Message("+27834567890", "Hi Mike!");
+        assertTrue(msg.checkRecipientCell());
+    }
+
+    @Test
+    public void testCheckRecipientCell_Fail() {
+        Message msg = new Message("0834567890", "Hi!");
+        assertFalse(msg.checkRecipientCell());
+    }
+
+    @Test
+    public void testMessageLengthLimit() {
+        String longMsg = "x".repeat(260);
+        Message msg = new Message("+27834567890", longMsg);
+        String result = msg.sendMessage();
+        assertTrue(result.contains("exceeds 250"));
+    }
+
+    @Test
+    public void testCreateMessageHash() {
+        Message msg = new Message("+27834567890", "Hi Mike, dinner tonight");
+        String hash = msg.createMessageHash();
+        assertTrue(hash.matches("\\d{2}:\\d:HITONIGHT"));
+    }
+
+    @Test
+    public void testTotalMessagesIncrements() {
+        int before = Message.getTotalMessages();
+        new Message("+27834567890", "Hello!");
+        assertEquals(before + 1, Message.getTotalMessages());
+    }
+}
+s
